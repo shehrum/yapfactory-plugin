@@ -1,6 +1,6 @@
 {
   "name": "yapfactory",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Hire UGC creators from Claude: search creators, draft and publish campaigns, invite creators, keep deals moving and schedule posts to your TikTok and Instagram on Yap Factory. Creators can find campaigns and answer invites.",
   "author": {
     "name": "Yap Factory",
@@ -17,5 +17,6 @@
     "instagram",
     "mcp"
   ],
-  "repository": "https://github.com/shehrum/yapfactory-plugin"
+  "repository": "https://github.com/shehrum/yapfactory-plugin",
+  "privacyPolicyUrl": "https://yapfactory.com/privacy"
 }
