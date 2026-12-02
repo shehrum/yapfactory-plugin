@@ -1,0 +1,19 @@
+{
+  "name": "yapfactory",
+  "owner": {
+    "name": "Yap Factory",
+    "email": "support@yapfactory.com"
+  },
+  "metadata": {
+    "description": "Yap Factory plugins: run UGC campaigns and creator deals from Claude."
+  },
+  "plugins": [
+    {
+      "name": "yapfactory",
+      "source": "./plugins/yapfactory",
+      "description": "Hire UGC creators from Claude: search creators, draft and publish campaigns, invite creators, keep deals moving and schedule posts on Yap Factory.",
+      "category": "marketing",
+      "homepage": "https://yapfactory.com/developers/mcp"
+    }
+  ]
+}

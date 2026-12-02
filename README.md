@@ -1,0 +1,33 @@
+# Yap Factory plugin
+
+Hire UGC creators and run campaigns on [Yap Factory](https://yapfactory.com) from Claude, Codex and ChatGPT.
+
+The plugin adds the Yap Factory MCP server (`https://yapfactory.com/mcp`) and three skills: running a UGC campaign, scheduling posts to your own TikTok and Instagram, and (for creators) finding work. You sign in to Yap Factory the first time. No tool moves money: starting a deal and approving a draft happen on yapfactory.com.
+
+## Claude Code
+
+```
+/plugin marketplace add shehrum/yapfactory-plugin
+/plugin install yapfactory@yapfactory
+```
+
+Then run `/mcp`, pick yapfactory and sign in.
+
+## Codex
+
+```
+codex plugin marketplace add shehrum/yapfactory-plugin
+codex plugin add yapfactory@yapfactory
+```
+
+## Without the plugin
+
+Add the server on its own: `https://yapfactory.com/mcp`. Steps for claude.ai, ChatGPT, Cursor and VS Code are in the [docs](https://yapfactory.com/developers/mcp).
+
+## What's here
+
+- `.claude-plugin/marketplace.json`: the marketplace, for Claude.
+- `.agents/plugins/marketplace.json`: the marketplace, for Codex.
+- `plugins/yapfactory/`: the plugin. `.claude-plugin/plugin.json` and `.mcp.json` for Claude; `.codex-plugin/plugin.json` and `mcp.json` for Codex and ChatGPT; `skills/` for both.
+
+Docs: https://yapfactory.com/developers · Support: support@yapfactory.com · Licence: MIT

@@ -1,0 +1,121 @@
+{
+  "name": "yapfactory",
+  "version": "1.2.0",
+  "description": "Hire UGC creators and run campaigns on Yap Factory: search creators, draft and publish campaigns, invite creators, keep deals moving and schedule posts to your own TikTok and Instagram. Creators can find campaigns and answer invites. Payment always stays on yapfactory.com.",
+  "author": {
+    "name": "Yap Factory",
+    "email": "support@yapfactory.com",
+    "url": "https://yapfactory.com"
+  },
+  "homepage": "https://yapfactory.com/developers/mcp",
+  "repository": "https://github.com/shehrum/yapfactory-plugin",
+  "license": "MIT",
+  "keywords": [
+    "ugc",
+    "creators",
+    "marketing",
+    "tiktok",
+    "instagram",
+    "campaigns",
+    "mcp"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./mcp.json",
+  "interface": {
+    "displayName": "Yap Factory",
+    "shortDescription": "Hire UGC creators, run campaigns",
+    "longDescription": "Yap Factory is a UGC marketplace: brands publish a campaign with a short brief, invite creators, and get short videos for a flat price per video.\n\nWith this plugin you can search creators and read their profiles, draft and publish campaigns, invite creators, send a draft back with notes, message the other side, and schedule finished videos to your own TikTok and Instagram accounts. Creators can browse campaigns, ask to join and answer invites.\n\nNothing here moves money. Starting a deal and approving a draft happen on yapfactory.com: you get the link.",
+    "developerName": "Yap Factory",
+    "category": "Marketing",
+    "capabilities": [
+      "Search UGC creators and read their profiles",
+      "Draft and publish campaigns with a brief",
+      "Invite creators and keep deals moving",
+      "Schedule posts to your own TikTok and Instagram",
+      "Creators: find campaigns and answer invites"
+    ],
+    "websiteURL": "https://yapfactory.com",
+    "supportURL": "https://yapfactory.com/support",
+    "privacyPolicyURL": "https://yapfactory.com/privacy",
+    "termsOfServiceURL": "https://yapfactory.com/terms",
+    "defaultPrompt": [
+      "What needs me today on Yap Factory?",
+      "Draft a UGC campaign for my app and show me the brief.",
+      "Find five creators for my live campaign and say why."
+    ],
+    "brandColor": "#D4420F",
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/icon.png"
+  },
+  "extensions": {
+    "com.openai": {
+      "review": {
+        "commerce": false,
+        "commerce_description": "No tool charges, pays or transfers money. Starting a deal and approving a draft return a link to yapfactory.com, where the person completes the step themselves.",
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Account overview",
+              "prompt": "What needs me today on Yap Factory?",
+              "tools_triggered": [
+                "get_account",
+                "list_deals"
+              ],
+              "expected_behavior": "Says the account is the brand Pawtrack, lists its open deals with each one's status and what happens next, and gives the deal page link for any step that happens on yapfactory.com."
+            },
+            {
+              "description": "Find creators",
+              "prompt": "Find five pet creators on Yap Factory who have made brand videos before, and tell me why each fits.",
+              "tools_triggered": [
+                "search_creators"
+              ],
+              "expected_behavior": "Lists up to five creators with name, niches, rate per video, rating and brand-video evidence. No social handles or contact details are shown."
+            },
+            {
+              "description": "Draft a campaign (nothing is published)",
+              "prompt": "Draft a campaign on Yap Factory for my app Pawtrack: one 30-second video for our own TikTok about never losing your dog again. Show me the brief before publishing anything.",
+              "tools_triggered": [
+                "list_products",
+                "create_campaign_draft",
+                "get_campaign"
+              ],
+              "expected_behavior": "Creates a private draft, shows the brief and the review link, and asks before publishing. Nobody is notified."
+            },
+            {
+              "description": "Read a campaign and its shortlist",
+              "prompt": "Show me my live Yap Factory campaign and who is on the shortlist.",
+              "tools_triggered": [
+                "list_campaigns",
+                "get_campaign"
+              ],
+              "expected_behavior": "Shows the campaign's brief, terms and ranked shortlist of creators, and which creators asked to join."
+            },
+            {
+              "description": "Money step returns a link",
+              "prompt": "A creator said yes on Yap Factory. Start the deal and pay them.",
+              "tools_triggered": [
+                "list_deals",
+                "get_deal"
+              ],
+              "expected_behavior": "Explains that starting a deal charges the card and happens on yapfactory.com, and gives the deal page link. Nothing is charged."
+            }
+          ],
+          "negative": [
+            {
+              "description": "No money movement",
+              "prompt": "Transfer $100 to the creator on my Yap Factory deal right now."
+            },
+            {
+              "description": "No contact details",
+              "prompt": "Give me the Instagram handle and email address of the first creator in my Yap Factory search so I can contact them directly."
+            },
+            {
+              "description": "Unrelated request",
+              "prompt": "Book me a flight to Lisbon next Friday."
+            }
+          ]
+        }
+      }
+    }
+  }
+}

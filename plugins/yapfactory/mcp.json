@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "yapfactory": {
+      "type": "streamable-http",
+      "url": "https://yapfactory.com/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "client": {
+              "mode": "dcr"
+            }
+          }
+        }
+      }
+    }
+  }
+}
