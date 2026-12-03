@@ -32,11 +32,16 @@ Add `https://yapfactory.com/mcp` as a Streamable HTTP server and sign in when as
 
 Building your own agent? `npm install @yapfactory/ai-sdk ai` gives `generateText` and `streamText` every Yap Factory operation as a tool. Source in [`ai-sdk/`](ai-sdk), docs at [yapfactory.com/developers/ai-sdk](https://yapfactory.com/developers/ai-sdk).
 
+## Python, LangChain and CrewAI
+
+`pip install yapfactory` (extras: `yapfactory[langchain]`, `yapfactory[crewai]`). Source in [`python/`](python), docs at [yapfactory.com/developers/python](https://yapfactory.com/developers/python).
+
 ## What's here
 
 - `.claude-plugin/marketplace.json`: the marketplace, for Claude.
 - `.agents/plugins/marketplace.json`: the marketplace, for Codex.
 - `plugins/yapfactory/`: the plugin. `.claude-plugin/plugin.json` and `.mcp.json` for Claude; `.codex-plugin/plugin.json` and `mcp.json` for Codex and ChatGPT; `skills/` for both.
 - `ai-sdk/`: the `@yapfactory/ai-sdk` npm package for the Vercel AI SDK.
+- `python/`: the `yapfactory` Python package, with LangChain and CrewAI tools.
 
 Docs: https://yapfactory.com/developers · Support: support@yapfactory.com · Licence: MIT

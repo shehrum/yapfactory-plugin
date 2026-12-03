@@ -1,0 +1,68 @@
+[project]
+name = "yapfactory"
+dynamic = ["version"]
+description = "Yap Factory for Python agents: find UGC creators, run campaigns, keep deals moving and schedule TikTok and Instagram posts. Plain client plus LangChain and CrewAI tools."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.9"
+authors = [{ name = "Yap Factory", email = "support@yapfactory.com" }]
+keywords = ["yapfactory", "ugc", "creators", "marketing", "agents", "tools", "langchain", "crewai", "tiktok", "instagram"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Software Development :: Libraries",
+  "Typing :: Typed",
+]
+dependencies = ["httpx>=0.24,<1"]
+
+[project.optional-dependencies]
+langchain = ["langchain-core>=0.3", "pydantic>=2"]
+crewai = ["crewai>=0.100; python_version >= '3.10'", "pydantic>=2"]
+
+[project.urls]
+Homepage = "https://yapfactory.com/developers/python"
+Documentation = "https://yapfactory.com/developers/python"
+"API reference" = "https://yapfactory.com/developers/api"
+Source = "https://github.com/shehrum/yapfactory-plugin/tree/main/python"
+
+[dependency-groups]
+dev = [
+  "pytest>=8",
+  "respx>=0.21",
+  "langchain-core>=0.3",
+  "langchain>=1.0; python_version >= '3.10'",
+  "crewai>=0.100; python_version >= '3.10' and python_version < '3.14'",
+]
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.version]
+path = "src/yapfactory/_version.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/yapfactory"]
+core-metadata-version = "2.4"
+
+[tool.hatch.build.targets.sdist]
+core-metadata-version = "2.4"
+include = ["src/yapfactory", "scripts/generate.py", "tests", "README.md", "LICENSE", "pyproject.toml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 140
+target-version = "py39"
+lint.select = ["E", "F", "W", "B"]
+lint.per-file-ignores = { "src/yapfactory/_operations.py" = ["E501"] }
