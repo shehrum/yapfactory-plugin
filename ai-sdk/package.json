@@ -1,0 +1,47 @@
+{
+  "name": "@yapfactory/ai-sdk",
+  "version": "0.1.0",
+  "description": "Yap Factory tools for the Vercel AI SDK: find UGC creators, run campaigns, keep deals moving and schedule TikTok and Instagram posts.",
+  "keywords": ["ai-sdk", "vercel-ai", "ai", "tools", "agents", "ugc", "creators", "marketing", "tiktok", "instagram"],
+  "homepage": "https://yapfactory.com/developers/ai-sdk",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shehrum/yapfactory-plugin.git",
+    "directory": "ai-sdk"
+  },
+  "bugs": { "email": "support@yapfactory.com" },
+  "license": "MIT",
+  "author": "Yap Factory <support@yapfactory.com> (https://yapfactory.com)",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+      "require": { "types": "./dist/index.d.cts", "default": "./dist/index.cjs" }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": ["dist", "README.md", "LICENSE"],
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "generate": "node scripts/generate.mjs",
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "peerDependencies": {
+    "ai": "^5.0.0 || ^6.0.0 || ^7.0.0"
+  },
+  "devDependencies": {
+    "ai": "^7.0.0",
+    "tsup": "^8.5.0",
+    "typescript": "^5.9.0",
+    "vitest": "^3.2.0",
+    "@types/node": "^22.0.0"
+  },
+  "publishConfig": { "access": "public" }
+}

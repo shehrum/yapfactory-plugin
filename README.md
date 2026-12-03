@@ -24,10 +24,15 @@ codex plugin add yapfactory@yapfactory
 
 Add the server on its own: `https://yapfactory.com/mcp`. Steps for claude.ai, ChatGPT, Cursor and VS Code are in the [docs](https://yapfactory.com/developers/mcp).
 
+## Vercel AI SDK
+
+Building your own agent? `npm install @yapfactory/ai-sdk ai` gives `generateText` and `streamText` every Yap Factory operation as a tool. Source in [`ai-sdk/`](ai-sdk), docs at [yapfactory.com/developers/ai-sdk](https://yapfactory.com/developers/ai-sdk).
+
 ## What's here
 
 - `.claude-plugin/marketplace.json`: the marketplace, for Claude.
 - `.agents/plugins/marketplace.json`: the marketplace, for Codex.
 - `plugins/yapfactory/`: the plugin. `.claude-plugin/plugin.json` and `.mcp.json` for Claude; `.codex-plugin/plugin.json` and `mcp.json` for Codex and ChatGPT; `skills/` for both.
+- `ai-sdk/`: the `@yapfactory/ai-sdk` npm package for the Vercel AI SDK.
 
 Docs: https://yapfactory.com/developers · Support: support@yapfactory.com · Licence: MIT
