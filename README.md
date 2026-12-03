@@ -24,6 +24,10 @@ codex plugin add yapfactory@yapfactory
 
 Add the server on its own: `https://yapfactory.com/mcp`. Steps for claude.ai, ChatGPT, Cursor and VS Code are in the [docs](https://yapfactory.com/developers/mcp).
 
+## Cline and other MCP clients
+
+Add `https://yapfactory.com/mcp` as a Streamable HTTP server and sign in when asked. [`llms-install.md`](llms-install.md) has the exact config, including an API-key variant for headless agents.
+
 ## Vercel AI SDK
 
 Building your own agent? `npm install @yapfactory/ai-sdk ai` gives `generateText` and `streamText` every Yap Factory operation as a tool. Source in [`ai-sdk/`](ai-sdk), docs at [yapfactory.com/developers/ai-sdk](https://yapfactory.com/developers/ai-sdk).
